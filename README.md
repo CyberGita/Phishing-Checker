@@ -1,84 +1,83 @@
-# Phishing Tool
+# Frontend For Phishing-Detection
+This is the React.js frontend for a phishing URL detection system.
+It allows users to input a URL, sends it to the backend for analysis, and displays whether the site is Legit or Phishing, along with model accuracy and comparison to other detection services.
 
-A basic phishing site detection tool which uses three different services in parallel.
+### Features
+✅ Simple and responsive UI built with React
+✅ URL input and live phishing check
+✅ Accuracy comparison chart with other services
+✅ Background and branding (CyberGITA)
+✅ Dark mode support
+✅ Footer with developer info and contact details
 
----
+# Technologies Used
+React.js (Frontend framework)
 
-## Features
+Axios (HTTP requests to backend)
 
-- **Multi-Service Detection:**  
-  Simultaneously checks URLs against three different phishing detection services for higher accuracy and reliability.
+Chart.js & react-chartjs-2 (Accuracy comparison graph)
 
-- **Real-Time Analysis:**  
-  Processes user-supplied URLs instantly and returns consolidated results from all services.
+CSS for styling (dark & light theme)
 
-- **User-Friendly Interface:**  
-  Clean HTML/JavaScript interface for quick and easy URL testing.
+## Setup & Installation
+Clone the repository
 
-- **Extensible:**  
-  Easily add or swap detection services as needed.
+git clone (https://github.com/Ashwin535/Phishing-Checker.git)
 
----
+Navigate to the frontend folder
+cd my-app
 
-## Usage
+# Install dependencies
 
-### 1. Clone the Repository
+npm install
 
-```bash
-git clone https://github.com/Hking0o1/phishing_tool.git
-cd phishing_tool
-```
+# Start the development server
 
-create a .env folder
+npm start
 
-```bash
-GOOGLE_SAFE_BROWSING_API_KEY=
-VIRUSTOTAL_API_KEY=
-URLSCAN_API_KEY=
-HUGGINGFACE_API_TOKEN=
-```
+# Folder Structure
 
-Run
+my-app/
+│── public/
+│   ├── index.html
+│   ├── images/ (logo & background)
+│
+│── src/
+│   ├── components/
+│   │   ├── Footer.js
+│   │   ├── HomePage.js
+│   │   ├── ResultPage.js
+│   ├── App.js
+│   ├── App.css
+│   ├── index.js
+│   ├── images.png (Logo)
+│
+│── package.json
+│── README.md
 
-```bash
-npm int
-```
+# Backend API Requirements
+This frontend expects a backend API with the following endpoint:
 
-and your setup is done
+POST /api/check-url
+Body:
 
-### 2. Open the Tool
+{
+  "url": "http://example.com"
+}
 
-Open `index.html` in your web browser.
+# Response:
 
-### 3. Enter a URL
+{
+  "verdict": "PHISHING",
+  "accuracy": 92.0,
+  "comparison": {
+    "GoogleSafeBrowsing": 95.0,
+    "PhishTank": 90.0,
+    "VirusTotal": 93.0
+  }
+}
 
-- Type or paste the URL you want to check for phishing.
-- Click **Check** or the relevant button.
-
-### 4. View Results
-
-- The tool will query all three detection services in parallel.
-- Results will be displayed, indicating whether the URL is safe, suspicious, or flagged as phishing by each service.
-
----
-
-## Dependencies
-
-- No server-side requirements—runs entirely in the browser.
-- Requires an internet connection to reach the phishing detection services' APIs.
-
----
-
-## Configuration
-
-- API keys or endpoints for the detection services may need to be set in the JavaScript files.
-- See comments in `script.js` for details on configuring or adding services.
-
----
-
-## Contributions
-
----
- - created by :- Himanshu Kulshrestha
- - For Cybergita
----
+# Contact
+📧 Email: support@cybergita.org
+📞 Phone: +91-9876543210
+👨‍💻 Developers: Ashwin Raj S
